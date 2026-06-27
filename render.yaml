@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pizzamanager-pocketbase
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+
+    # ⚠️ IMPORTANTE: Render free tier usa disco efêmero.
+    # Para produção, use o plano "Starter" ($7/mês) com disco persistente:
+    disk:
+      name: pb-data
+      mountPath: /pb/pb_data
+      sizeGB: 1
+
+    envVars:
+      - key: PORT
+        value: 8090
